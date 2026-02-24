@@ -1,0 +1,39 @@
+graph TD
+    subgraph "Roteador Central (Router Namespace)"
+        Router[Roteador]
+        Sub10[Sub-interface VLAN 10<br/>192.168.10.1]
+        Sub20[Sub-interface VLAN 20<br/>192.168.20.1]
+        Sub30[Sub-interface VLAN 30<br/>192.168.30.1]
+        Sub40[Sub-interface VLAN 40<br/>192.168.40.1]
+    end
+
+    subgraph "Switch Virtual (Linux Bridge br_vlan)"
+        Bridge[Bridge br_vlan]
+    end
+
+    subgraph "VLAN 10 - Administrativo"
+        Admin[Host Administrativo<br/>192.168.10.10]
+    end
+
+    subgraph "VLAN 20 - Vendas"
+        Vendas[Host Vendas<br/>192.168.20.10]
+    end
+
+    subgraph "VLAN 30 - TI"
+        TI[Host TI<br/>192.168.30.10]
+    end
+
+    subgraph "VLAN 40 - Convidados"
+        Conv[Host Convidados<br/>192.168.40.10]
+    end
+
+    Router --- Bridge
+    Bridge --- Admin
+    Bridge --- Vendas
+    Bridge --- TI
+    Bridge --- Conv
+
+    Router --- Sub10
+    Router --- Sub20
+    Router --- Sub30
+    Router --- Sub40
